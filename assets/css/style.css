@@ -514,3 +514,83 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Botão "Salvar" na página do imóvel */
 .fav-inline.is-active { color: var(--red); border-color: var(--red); }
 .fav-inline.is-active svg { fill: var(--red); }
+
+/* =====================================================================
+   7. MICROINTERAÇÕES (hover / clique)
+   POR QUE: dá retorno visual claro de que o elemento é clicável.
+   Padrão: sobe 2–3px + sombra no hover, "afunda" levemente no clique.
+   Só roda em dispositivos com mouse (hover: hover), para não "grudar"
+   o efeito no toque do celular.
+   ===================================================================== */
+.insta-profile .ring img { object-fit: contain; }
+.logo img { transition: transform .3s var(--ease); }
+
+@media (hover: hover) {
+  /* Botões */
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgb(11 42 91 / .18); }
+  .btn--primary:hover { box-shadow: 0 14px 28px rgb(29 95 214 / .4); }
+  .btn--whats:hover { background: #1ebe5b; box-shadow: 0 12px 24px rgb(37 211 102 / .4); }
+
+  /* Logo cresce de leve */
+  .logo:hover img { transform: scale(1.06); }
+
+  /* Menu principal: sobe + barrinha vermelha que cresce do centro */
+  .nav a { position: relative; transition: background .2s, color .2s, transform .2s var(--ease); }
+  .nav a::after {
+    content: ""; position: absolute; left: 50%; bottom: 2px; width: 0; height: 2px; border-radius: 2px;
+    background: var(--red); transition: width .25s var(--ease), left .25s var(--ease);
+  }
+  .nav a:hover { transform: translateY(-2px); }
+  .nav a:hover::after, .nav a.is-active::after { width: 40%; left: 30%; }
+
+  /* Botões redondos do header (busca, favoritos, menu) */
+  .icon-btn { transition: border-color .2s, color .2s, transform .2s var(--ease), box-shadow .2s; }
+  .icon-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(29 95 214 / .18); }
+  .header__phone { transition: color .2s; }
+  .header__phone:hover { color: var(--blue); }
+
+  /* Abas (Para você / Até R$ ...) */
+  .tab { transition: all .2s var(--ease); }
+  .tab:hover { transform: translateY(-2px); background: #fff; box-shadow: var(--shadow); }
+
+  /* Atalhos do hero e segmento Comprar/Alugar/Código */
+  .hero__quick a { transition: background .2s, transform .2s var(--ease); }
+  .hero__quick a:hover { transform: translateY(-2px); }
+  .searchbox__seg button { transition: color .2s, background .2s; }
+  .searchbox__seg button:not(.is-active):hover { color: var(--navy); background: rgb(255 255 255 / .6); }
+
+  /* Chips de bairro: contador fica azul */
+  .chip:hover { box-shadow: var(--shadow); }
+  .chip:hover b { background: var(--blue); color: #fff; }
+  .chip b { transition: background .2s, color .2s; }
+
+  /* Cards de serviço: ícone vira azul cheio, seta desliza */
+  .service__icon, .service__link [data-lucide] { transition: background .3s, color .3s, transform .3s var(--ease); }
+  .service:hover .service__icon { background: var(--blue); color: #fff; transform: rotate(-6deg) scale(1.05); }
+  .service:hover .service__link [data-lucide] { transform: translateX(4px); }
+
+  /* Depoimentos, vagas, números e specs */
+  .testimonial, .job, .stat, .detail__specs div { transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+  .testimonial:hover, .job:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .stat:hover strong { color: var(--blue); }
+
+  /* Título do card fica azul */
+  .card__title a { transition: color .2s; }
+  .card:hover .card__title a { color: var(--blue); }
+
+  /* Menu lateral: item desliza para a direita */
+  .drawer__group a { transition: color .2s, padding .2s var(--ease); }
+  .drawer__group a:hover { padding-left: .5rem; }
+
+  /* Rodapé */
+  .footer__links a { display: inline-block; transition: transform .2s var(--ease), color .2s; }
+  .footer__links a:hover { transform: translateX(4px); }
+  .socials a { transition: background .2s, transform .2s var(--ease); }
+  .socials a:hover { transform: translateY(-3px); }
+
+  /* Miniaturas da galeria */
+  .gallery__thumbs button:hover { opacity: 1; }
+}
+
+/* Clique: "afunda" um pouco (vale também para toque) */
+.btn:active, .tab:active, .icon-btn:active, .chip:active, .fav:active { transform: scale(.96); }

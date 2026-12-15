@@ -128,7 +128,7 @@
     header.innerHTML = `
       <div class="container header__inner">
         <a href="index.html" class="logo" aria-label="${E.nomeCurto} — página inicial">
-          <img src="assets/img/logo.svg" alt="" width="69" height="46">
+          <img src="assets/img/logo.png" alt="" width="69" height="46" style="height:46px">
           <span class="logo__txt"><strong>${E.nomeCurto}</strong><small>Bens, imóveis e condomínios</small></span>
         </a>
         <nav class="nav" aria-label="Principal">
@@ -159,7 +159,7 @@
       <div class="drawer__overlay" data-close-menu></div>
       <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="drawer__top">
-          <img src="assets/img/logo.svg" alt="${E.nomeCurto}" height="44" style="height:44px">
+          <img src="assets/img/logo.png" alt="${E.nomeCurto}" height="44" style="height:44px">
           <button class="icon-btn" data-close-menu aria-label="Fechar menu"><i data-lucide="x"></i></button>
         </div>
         ${menuGrupos.map(([titulo, links]) => `
@@ -234,7 +234,7 @@
       <div class="container">
         <div class="footer__grid">
           <div class="footer__brand">
-            <img src="assets/img/logo.svg" alt="${E.nomeCurto}">
+            <img src="assets/img/logo.png" alt="${E.nomeCurto}">
             <p>${E.nome}. Há quase ${E.anosMercado} anos cuidando de condomínios e imóveis na Baixada Santista.</p>
             <small>${E.creci}</small>
             <div class="socials">

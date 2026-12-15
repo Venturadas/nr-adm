@@ -149,7 +149,7 @@
     const u = E.unidade;
     card.innerHTML = `
       <span class="creci">${E.creci}</span>
-      <img class="logo-sm" src="assets/img/logo.svg" alt="">
+      <img class="logo-sm" src="assets/img/logo.png" alt="">
       <h3>${u.nome}</h3>
       <ul class="info-list">
         <li><i data-lucide="map-pin"></i><span>${u.rua}<br>${u.bairro} · ${u.cidade}</span></li>
