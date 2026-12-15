@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anuncie ou encomende · NR ADM</title>
+  <meta name="description" content="Cadastre seu imóvel para venda ou locação, ou encomende o imóvel ideal.">
+  <meta name="theme-color" content="#0b2a5b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="anuncie">
+<main>
+  <!-- Cabeçalho da página -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a><i data-lucide="chevron-right"></i><span>Anuncie</span></nav>
+      <h1>Cadastre ou encomende seu imóvel</h1>
+      <p>Quer vender ou alugar? Avaliamos grátis. Procurando algo específico? Nós encontramos para você.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split" style="align-items:start">
+      <!-- Cadastre seu imóvel -->
+      <form class="panel form" id="form-cadastre" novalidate>
+        <span class="service__icon"><i data-lucide="house-plus"></i></span>
+        <h2>Cadastre seu imóvel</h2>
+        <p style="color:var(--muted);margin-top:-.5rem">Avaliação gratuita e divulgação nos principais portais.</p>
+        <div class="form__row">
+          <div class="field"><label for="a-nome">Seu nome</label><input class="input" id="a-nome" name="nome" required><span class="field__error">Informe seu nome</span></div>
+          <div class="field"><label for="a-tel">Telefone</label><input class="input" id="a-tel" name="telefone" type="tel" required><span class="field__error">Informe um telefone</span></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="a-fin">Quero</label><select class="select" id="a-fin" name="finalidade"><option>Vender</option><option>Alugar</option><option>Vender ou alugar</option></select></div>
+          <div class="field"><label for="a-tipo">Tipo</label><select class="select" id="a-tipo" name="tipo"><option>Apartamento</option><option>Casa</option><option>Sobrado</option><option>Sala comercial</option><option>Terreno</option></select></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="a-bairro">Bairro</label><input class="input" id="a-bairro" name="bairro" required><span class="field__error">Informe o bairro</span></div>
+          <div class="field"><label for="a-area">Área (m²)</label><input class="input" id="a-area" name="area" type="number" min="1"></div>
+        </div>
+        <div class="field"><label for="a-obs">Conte mais sobre o imóvel</label><textarea class="textarea" id="a-obs" name="observacoes"></textarea></div>
+        <button class="btn btn--primary">Solicitar avaliação gratuita</button>
+      </form>
+
+      <!-- Encomende seu imóvel -->
+      <form class="panel form" id="form-encomende" novalidate>
+        <span class="service__icon" style="background:#fde8eb;color:var(--red)"><i data-lucide="search-check"></i></span>
+        <h2 id="encomende">Encomende seu imóvel</h2>
+        <p style="color:var(--muted);margin-top:-.5rem">Diga o que procura e avisamos assim que surgir.</p>
+        <div class="form__row">
+          <div class="field"><label for="b-nome">Seu nome</label><input class="input" id="b-nome" name="nome" required><span class="field__error">Informe seu nome</span></div>
+          <div class="field"><label for="b-email">E-mail</label><input class="input" id="b-email" name="email" type="email" required><span class="field__error">Informe um e-mail válido</span></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="b-fin">Para</label><select class="select" id="b-fin" name="finalidade"><option>Comprar</option><option>Alugar</option></select></div>
+          <div class="field"><label for="b-quartos">Quartos</label><select class="select" id="b-quartos" name="quartos"><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="b-bairros">Bairros de interesse</label><input class="input" id="b-bairros" name="bairros" placeholder="Ex.: Gonzaga, Embaré" required><span class="field__error">Informe ao menos um bairro</span></div>
+          <div class="field"><label for="b-valor">Até quanto?</label><input class="input" id="b-valor" name="valorMax" placeholder="R$"></div>
+        </div>
+        <div class="field"><label for="b-obs">Algo indispensável?</label><textarea class="textarea" id="b-obs" name="observacoes" placeholder="Ex.: aceitar pet, perto da praia, 2 vagas…"></textarea></div>
+        <button class="btn btn--primary">Encomendar</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

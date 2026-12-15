@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imóveis · NR ADM</title>
+  <meta name="description" content="Imóveis à venda e para alugar em Santos, São Vicente, Praia Grande e Bertioga.">
+  <meta name="theme-color" content="#0b2a5b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="imoveis">
+<main>
+  <!-- Cabeçalho da página -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a><i data-lucide="chevron-right"></i><span>Imóveis</span></nav>
+      <h1><span id="titulo-lista">Todos os imóveis</span></h1>
+      <p>Filtre por finalidade, bairro, preço e quartos. Os resultados atualizam na hora.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container listing">
+      <!-- Filtros (no celular ficam recolhidos atrás do botão "Filtros") -->
+      <aside class="filters panel">
+        <button class="btn btn--outline btn--block filters__toggle" id="toggle-filtros" aria-expanded="false" aria-controls="form-filtros"><i data-lucide="sliders-horizontal"></i> Filtros</button>
+        <form class="form" id="form-filtros">
+          <div class="field"><label for="f-termo">Busca livre</label><input class="input" id="f-termo" name="termo" placeholder="Bairro, código…"></div>
+          <div class="field"><label for="f-fin">Finalidade</label>
+            <select class="select" id="f-fin" name="finalidade"><option value="">Comprar ou alugar</option><option value="venda">Comprar</option><option value="locacao">Alugar</option></select></div>
+          <div class="field"><label for="f-tipo">Tipo</label><select class="select" id="f-tipo" name="tipo"><option value="">Todos</option></select></div>
+          <div class="field"><label for="f-cidade">Cidade</label><select class="select" id="f-cidade" name="cidade"><option value="">Todas</option></select></div>
+          <div class="field"><label for="f-bairro">Bairro</label><select class="select" id="f-bairro" name="bairro"><option value="">Todos</option></select></div>
+          <div class="field"><label for="f-quartos">Quartos (mínimo)</label>
+            <select class="select" id="f-quartos" name="quartos"><option value="">Qualquer</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+          <div class="field"><label for="f-preco">Preço máximo</label>
+            <select class="select" id="f-preco" name="precoMax"><option value="">Sem limite</option><option value="1500">R$ 1.500</option><option value="2500">R$ 2.500</option><option value="5000">R$ 5.000</option><option value="300000">R$ 300 mil</option><option value="600000">R$ 600 mil</option><option value="1000000">R$ 1 milhão</option></select></div>
+          <button class="btn btn--primary btn--block" type="submit">Ver resultados</button>
+          <button class="btn btn--outline btn--block" type="reset">Limpar filtros</button>
+        </form>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <strong id="total-resultados" aria-live="polite"></strong>
+          <label class="sr-only" for="ordem">Ordenar</label>
+          <select class="select" id="ordem"><option value="">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="area">Maior área</option></select>
+        </div>
+        <div class="grid grid--cards grid--3" id="grid-resultados"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

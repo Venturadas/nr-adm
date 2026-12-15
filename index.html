@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NR ADM · Imóveis e Condomínios em Santos</title>
+  <meta name="description" content="Compre, alugue sem taxas e administre seu condomínio com quem está há quase 30 anos em Santos.">
+  <meta name="theme-color" content="#0b2a5b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <!-- Fontes: Red Hat Display (títulos) + Inter (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<!-- data-page diz ao app.js qual lógica executar -->
+<body data-page="index">
+<main>
+
+  <!-- HERO: busca principal (Comprar / Alugar / Código) -->
+  <section class="hero">
+    <img class="hero__bg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=70" alt="" fetchpriority="high">
+    <div class="container">
+      <span class="hero__kicker"><i data-lucide="sparkles"></i> Quase 30 anos em Santos e região</span>
+      <h1>Compre ou alugue agora.<br>Sem complicação.</h1>
+      <p class="lead">Imóveis selecionados na Baixada Santista e aluguel direto com a gente, sem taxas.</p>
+
+      <form class="searchbox" id="hero-form" role="search">
+        <div class="searchbox__seg" role="group" aria-label="O que você procura">
+          <button type="button" data-modo="venda" class="is-active" aria-pressed="true">Comprar</button>
+          <button type="button" data-modo="locacao" aria-pressed="false">Alugar</button>
+          <button type="button" data-modo="codigo" aria-pressed="false">Código</button>
+        </div>
+        <label class="searchbox__field">
+          <i data-lucide="map-pin" style="color:var(--muted)"></i>
+          <span class="sr-only">Termo de busca</span>
+          <input id="hero-termo" placeholder="Bairro, cidade ou tipo — ex.: Gonzaga, casa…">
+        </label>
+        <button class="btn btn--primary"><i data-lucide="search"></i> Encontrar imóvel</button>
+      </form>
+
+      <div class="hero__quick">
+        <a href="imoveis.html?finalidade=locacao">Aluguel sem taxas</a>
+        <a href="anuncie.html">Anuncie seu imóvel</a>
+        <a href="anuncie.html#encomende">Encomende seu imóvel</a>
+        <a href="servicos.html#condominios">Para síndicos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVISO: substitui o banner-imagem do site antigo por um bloco leve e acessível -->
+  <section class="container" style="margin-top:3rem">
+    <div class="notice reveal">
+      <span class="notice__icon"><i data-lucide="calendar-clock"></i></span>
+      <div><h2 id="aviso-titulo"></h2><p id="aviso-texto"></p></div>
+      <a class="btn btn--light" href="contato.html">Fale com a gente</a>
+    </div>
+  </section>
+
+  <!-- VITRINE DE VENDA -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Comprar</span>
+        <h2>Realize seu sonho. Compre seu imóvel com a gente!</h2>
+      </div>
+      <div class="tabs" id="abas-venda" role="tablist" aria-label="Faixa de preço para compra">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filtro="destaque">Para você</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="300000">Até R$ 300 mil</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="600000">Até R$ 600 mil</button>
+        <a class="tab" href="imoveis.html?finalidade=venda">Ver todos →</a>
+      </div>
+      <div class="grid grid--cards" id="grid-venda" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- VITRINE DE LOCAÇÃO -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Alugar</span>
+        <h2>Alugue direto com a gente, sem taxas.</h2>
+        <p>Sem taxa de intermediação para o inquilino. Contrato digital e vistoria com fotos.</p>
+      </div>
+      <div class="tabs" id="abas-locacao" role="tablist" aria-label="Faixa de preço para aluguel">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filtro="destaque">Para você</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="1500">Até R$ 1.500</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="2500">Até R$ 2.500</button>
+        <a class="tab" href="imoveis.html?finalidade=locacao">Ver todos →</a>
+      </div>
+      <div class="grid grid--cards" id="grid-locacao" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- EXPLORAR POR BAIRRO / CIDADE / TIPO -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head section__head--left">
+        <h2>Explore por bairro, cidade e tipo</h2>
+        <p>Atalhos para as buscas com mais imóveis disponíveis agora.</p>
+      </div>
+      <div class="tabs tabs--left tabs--box" id="abas-explorar" role="tablist" style="margin-bottom:1.25rem">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filtro="bairro">Bairros</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="cidade">Cidades</button>
+        <button class="tab" role="tab" aria-selected="false" data-filtro="tipo">Tipos de imóvel</button>
+      </div>
+      <div class="chips" id="chips-explorar"></div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="container">
+    <div class="stats reveal">
+      <div class="stat"><strong id="stat-anos">30</strong><span>anos de mercado</span></div>
+      <div class="stat"><strong id="stat-cond">100+</strong><span>condomínios administrados</span></div>
+      <div class="stat"><strong>4</strong><span>cidades atendidas</span></div>
+      <div class="stat"><strong>0%</strong><span>taxa para o inquilino</span></div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">O que fazemos</span>
+        <h2>Soluções completas para o seu imóvel</h2>
+        <p>Do condomínio à escritura: uma equipe só, com jurídico e seguros dentro de casa.</p>
+      </div>
+      <div class="grid grid--services" id="grid-servicos"></div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS COM NOTAS -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">Avaliações</span>
+        <h2>Quem confia na NR</h2>
+        <div class="rating-summary" id="nota-media"></div>
+      </div>
+      <div class="testimonials" id="depoimentos"></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="section">
+    <div class="container">
+      <div class="insta-head">
+        <div class="insta-profile">
+          <span class="ring"><img src="assets/img/logo.svg" alt=""></span>
+          <div><h3 style="margin:0">@nradm</h3><small style="color:var(--muted)">Novidades, imóveis e dicas para síndicos</small></div>
+        </div>
+        <a class="btn btn--outline" href="https://www.instagram.com/nradm/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+      <div class="insta-grid" id="insta-grid"></div>
+    </div>
+  </section>
+
+  <!-- ARTIGOS -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="toolbar">
+        <div class="section__head section__head--left" style="margin-bottom:0">
+          <span class="eyebrow">Artigos</span>
+          <h2>Os mais lidos nas redes</h2>
+        </div>
+        <a class="btn btn--outline" href="blog.html">Ver todos os artigos</a>
+      </div>
+      <div class="grid grid--posts" id="grid-artigos" style="margin-top:1.5rem"></div>
+    </div>
+  </section>
+
+  <!-- UNIDADE + MAPA -->
+  <section class="section">
+    <div class="container unit">
+      <div class="panel unit__card" id="unidade"></div>
+      <iframe class="map" id="mapa" title="Mapa da Unidade Gonzaga" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container" style="padding-bottom:5rem">
+    <div class="cta reveal">
+      <h2>É síndico ou tem um imóvel parado?</h2>
+      <p>Receba uma proposta de administração ou uma avaliação gratuita do seu imóvel em até 24h.</p>
+      <div class="cta__actions">
+        <a class="btn btn--light" href="anuncie.html">Avaliar meu imóvel</a>
+        <a class="btn btn--outline" style="background:transparent;color:#fff;border-color:rgb(255 255 255 / .4)" href="servicos.html#condominios">Proposta para condomínio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Ordem importa: ícones → banco → componentes → lógica da página -->
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

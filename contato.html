@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato · NR ADM</title>
+  <meta name="description" content="Fale com a NR ADM ou faça parte da nossa equipe.">
+  <meta name="theme-color" content="#0b2a5b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contato">
+<main>
+  <!-- Cabeçalho da página -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a><i data-lucide="chevron-right"></i><span>Contato</span></nav>
+      <h1>Fale com a gente</h1>
+      <p>Respondemos em até 1 dia útil. Se preferir, chame no WhatsApp.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container unit">
+      <div class="panel unit__card" id="unidade"></div>
+      <div class="panel">
+        <h2>Envie uma mensagem</h2>
+        <form class="form" id="form-contato" novalidate>
+          <div class="form__row">
+            <div class="field"><label for="c-nome">Nome</label><input class="input" id="c-nome" name="nome" required autocomplete="name"><span class="field__error">Informe seu nome</span></div>
+            <div class="field"><label for="c-email">E-mail</label><input class="input" id="c-email" name="email" type="email" required autocomplete="email"><span class="field__error">Informe um e-mail válido</span></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="c-tel">Telefone</label><input class="input" id="c-tel" name="telefone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="c-perfil">Você é</label>
+              <select class="select" id="c-perfil" name="perfil"><option>Síndico(a)</option><option>Condômino(a)</option><option>Proprietário(a)</option><option>Inquilino(a)</option><option>Quero comprar/alugar</option></select></div>
+          </div>
+          <div class="field"><label for="c-assunto">Assunto</label><input class="input" id="c-assunto" name="assunto" required><span class="field__error">Informe o assunto</span></div>
+          <div class="field"><label for="c-msg">Mensagem</label><textarea class="textarea" id="c-msg" name="mensagem" required></textarea><span class="field__error">Escreva sua mensagem</span></div>
+          <button class="btn btn--primary">Enviar mensagem <i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="container"><iframe class="map" id="mapa" title="Mapa da Unidade Gonzaga" loading="lazy" style="height:360px"></iframe></section>
+
+  <!-- Trabalhe conosco -->
+  <section class="section" id="equipe">
+    <div class="container split" style="align-items:start">
+      <div>
+        <span class="eyebrow">Carreiras</span>
+        <h2>Faça parte da nossa equipe</h2>
+        <p style="color:var(--muted)">Procuramos pessoas que gostam de gente e de resolver problemas.</p>
+        <div class="grid" id="lista-vagas" style="gap:.75rem"></div>
+      </div>
+      <form class="panel form" id="form-equipe" novalidate>
+        <h3>Envie sua candidatura</h3>
+        <div class="field"><label for="e-nome">Nome</label><input class="input" id="e-nome" name="nome" required><span class="field__error">Informe seu nome</span></div>
+        <div class="field"><label for="e-email">E-mail</label><input class="input" id="e-email" name="email" type="email" required><span class="field__error">Informe um e-mail válido</span></div>
+        <div class="field"><label for="e-vaga">Vaga</label><select class="select" id="e-vaga" name="vaga"><option value="Banco de talentos">Banco de talentos</option></select></div>
+        <div class="field"><label for="e-link">LinkedIn ou currículo (link)</label><input class="input" id="e-link" name="curriculo" type="url" placeholder="https://"></div>
+        <button class="btn btn--primary">Candidatar-me</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

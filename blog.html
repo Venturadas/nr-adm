@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigos · NR ADM</title>
+  <meta name="description" content="Dicas para síndicos, proprietários e inquilinos.">
+  <meta name="theme-color" content="#0b2a5b">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="blog">
+<main>
+  <!-- Cabeçalho da página -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a><i data-lucide="chevron-right"></i><span>Artigos</span></nav>
+      <h1>Artigos</h1>
+      <p>Os conteúdos mais lidos nas nossas redes: condomínio, locação, jurídico e mercado.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container">
+      <div class="tabs tabs--left" id="abas-blog" role="tablist">
+        <button class="tab is-active" role="tab" aria-selected="true" data-filtro="">Todos</button>
+      </div>
+      <div class="grid grid--posts" id="grid-artigos" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
